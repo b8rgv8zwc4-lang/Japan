@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NIHON — путеводитель по Японии: история от Дзёмон до наших дней, традиции, кухня, география и удивительные факты о Стране восходящего солнца.">
+<title>NIHON — Всё о Японии: история, культура, кухня</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>日本</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #0e0608;
+    color: #f5e6d3;
+    overflow-x: hidden;
+    line-height: 1.65;
+    font-size: 1.05rem;
+  }
+  :root {
+    --bordo: #6b0f1a;
+    --bordo-deep: #3a0a10;
+    --bordo-light: #8b1525;
+    --gold: #d4af37;
+    --gold-dim: rgba(212, 175, 55, 0.65);
+    --cream: #f5e6d3;
+    --cream-dim: rgba(245, 230, 211, 0.78);
+    --ink: #0e0608;
+    --radius: 6px;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 200;
+    padding: 10px 18px;
+    background: var(--gold);
+    color: var(--bordo-deep);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: var(--radius);
+    transition: top .3s;
+  }
+  .skip-link:focus { top: 16px; }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(14, 6, 8, 0.3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    transition: background .4s, padding .4s;
+  }
+  header.scrolled {
+    background: rgba(14, 6, 8, 0.88);
+    padding: 10px 5%;
+  }
+  .logo {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo span { font-size: 1.8rem; }
+
+  nav { display: flex; align-items: center; gap: 12px; }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+  }
+  nav a {
+    position: relative;
+    display: inline-block;
+    padding: 8px 16px;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: .92rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(245, 230, 211, 0.22);
+    border-radius: var(--radius);
+    transition: color .3s, border-color .3s, box-shadow .3s;
+    overflow: hidden;
+  }
+  nav a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--bordo), var(--bordo-deep));
+    transform: translateY(100%);
+    transition: transform .35s ease;
+    z-index: -1;
+  }
+  nav a:hover, nav a:focus-visible {
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+    outline: none;
+  }
+  nav a:hover::before, nav a:focus-visible::before { transform: translateY(0); }
+
+  .burger {
+    display: none;
+    background: none;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    cursor: pointer;
+    color: var(--gold);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+  .burger:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 20%, var(--bordo-light) 0%, var(--bordo) 35%, var(--bordo-deep) 80%, #1a0306 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(212,175,55,0.07) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(212,175,55,0.05) 0%, transparent 45%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: .5;
+    pointer-events: none;
+  }
+  .kanji-bg {
+    position: absolute;
+    font-family: 'Noto Serif JP', serif;
+    color: rgba(212, 175, 55, 0.05);
+    font-size: clamp(8rem, 22vw, 22rem);
+    font-weight: 700;
+    pointer-events: none;
+    user-select: none;
+  }
+  .kanji-bg.left { top: 8%; left: -2%; }
+  .kanji-bg.right { bottom: 3%; right: -2%; }
+
+  .samurai-wrap {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    max-width: 55vw;
+    opacity: .92;
+    filter: drop-shadow(0 0 50px rgba(0,0,0,.75));
+    z-index: 1;
+    will-change: transform, opacity;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 24px;
+    margin-top: -10vh;
+    max-width: 780px;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 999px;
+    font-size: .85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 24px;
+    background: rgba(14, 6, 8, 0.35);
+  }
+  .hero-content h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    text-shadow: 0 4px 30px rgba(0,0,0,.6);
+  }
+  .hero-content h1 .jp {
+    display: block;
+    font-size: clamp(3.2rem, 8vw, 6.5rem);
+    color: var(--gold);
+    letter-spacing: 14px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .hero-content .hero-sub {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem;
+    color: rgba(212, 175, 55, 0.55);
+    letter-spacing: 6px;
+    margin-bottom: 16px;
+  }
+  .hero-content p {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--cream-dim);
+    max-width: 580px;
+    margin: 0 auto 32px;
+    font-style: italic;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+  }
+  .hero-btn {
+    display: inline-block;
+    padding: 13px 32px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    text-decoration: none;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-size: .88rem;
+    background: rgba(107, 15, 26, 0.45);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius);
+    transition: all .35s ease;
+  }
+  .hero-btn:hover, .hero-btn:focus-visible {
+    background: var(--gold);
+    color: var(--bordo-deep);
+    box-shadow: 0 0 28px rgba(212, 175, 55, 0.45);
+    outline: none;
+  }
+  .hero-btn.secondary {
+    background: transparent;
+    border-color: rgba(245, 230, 211, 0.35);
+    color: var(--cream);
+  }
+  .hero-btn.secondary:hover, .hero-btn.secondary:focus-visible {
+    background: rgba(245, 230, 211, 0.1);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold-dim);
+    font-size: .75rem;
+    letter-spacing: 3px;
+    opacity: .75;
+    animation: bounce 2.5s infinite;
+    z-index: 3;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+  }
+
+  /* ---------- INTRO QUOTE ---------- */
+  .intro-quote {
+    padding: 70px 8%;
+    text-align: center;
+    background: linear-gradient(180deg, #1a0306 0%, #0e0608 100%);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  }
+  .intro-quote blockquote {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+    font-style: italic;
+    color: var(--cream-dim);
+    line-height: 1.7;
+  }
+  .intro-quote cite {
+    display: block;
+    margin-top: 20px;
+    font-style: normal;
+    font-family: 'Noto Serif JP', serif;
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: .95rem;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 100px 7%; position: relative; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .section-title .jp-title {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--gold);
+    font-size: 2.2rem;
+    letter-spacing: 8px;
+    opacity: .75;
+  }
+  .section-title h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .section-title .desc {
+    max-width: 560px;
+    margin: 16px auto 0;
+    color: var(--cream-dim);
+    font-size: 1.05rem;
+  }
+  .section-title .line {
+    width: 70px;
+    height: 1px;
+    background: var(--gold);
+    margin: 22px auto 0;
+    position: relative;
+  }
+  .section-title .line::before,
+  .section-title .line::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  .section-title .line::before { left: -14px; }
+  .section-title .line::after { right: -14px; }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: .72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  /* История */
+  #history { background: linear-gradient(180deg, #0e0608 0%, #160608 100%); }
+  .history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .history-card {
+    background: linear-gradient(145deg, rgba(107,15,26,0.28), rgba(58,10,16,0.45));
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    padding: 32px 26px;
+    border-radius: var(--radius);
+    transition: transform .35s, border-color .35s, box-shadow .35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .history-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transition: left .55s ease;
+  }
+  .history-card:hover::before { left: 100%; }
+  .history-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 0 16px 36px rgba(0,0,0,.45);
+  }
+  .history-card .era {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+  }
+  .history-card .period {
+    font-size: .82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(212, 175, 55, 0.55);
+    margin-bottom: 10px;
+  }
+  .history-card h3 {
+    color: var(--cream);
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .history-card p { color: var(--cream-dim); font-size: 1rem; }
+
+  /* Культура */
+  #culture { background: linear-gradient(180deg, #160608 0%, #0e0608 100%); }
+  .culture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .culture-item {
+    text-align: center;
+    padding: 36px 22px;
+    background: rgba(245, 230, 211, 0.025);
+    border: 1px solid rgba(212, 175, 55, 0.14);
+    border-radius: var(--radius);
+    transition: background .35s, transform .35s, border-color .35s;
+  }
+  .culture-item:hover {
+    background: rgba(107, 15, 26, 0.22);
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.35);
+  }
+  .culture-item .icon {
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+    display: block;
+    line-height: 1;
+  }
+  .culture-item .jp-small {
+    font-family: 'Noto Serif JP', serif;
+    font-size: .85rem;
+    color: rgba(212, 175, 55, 0.5);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+  .culture-item h3 {
+    color: var(--gold);
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .culture-item p { color: var(--cream-dim); font-size: .98rem; }
+
+  /* География */
+  #geography { background: linear-gradient(180deg, #0e0608 0%, #120508 100%); }
+  .geo-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  .geo-map {
+    aspect-ratio: 4/5;
+    max-height: 480px;
+    background: linear-gradient(160deg, rgba(107,15,26,0.35), rgba(14,6,8,0.9));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .geo-map svg { width: 75%; opacity: .85; }
+  .geo-map .map-label {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: .8rem;
+    color: rgba(212, 175, 55, 0.45);
+    letter-spacing: 2px;
+  }
+  .geo-list { display: flex; flex-direction: column; gap: 18px; }
+  .geo-item {
+    padding: 22px 24px;
+    background: rgba(212, 175, 55, 0.04);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    transition: background .3s, transform .3s;
+  }
+  .geo-item:hover {
+    background: rgba(212, 175, 55, 0.08);
+    transform: translateX(4px);
+  }
+  .geo-item h3 {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  .geo-item p { color: var(--cream-dim); font-size: .98rem; }
+
+  /* Кухня */
+  #food { background: linear-gradient(180deg, #120508 0%, #0e0608 100%); }
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .food-card {
+    position: relative;
+    padding: 36px 28px;
+    background: linear-gradient(135deg, rgba(107,15,26,0.35), rgba(14,6,8,0.85));
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius);
+    transition: border-color .35s, transform .35s;
+    overflow: hidden;
+  }
+  .food-card::after {
+    content: attr(data-jp);
+    position: absolute;
+    top: 12px; right: 16px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 3.5rem;
+    color: rgba(212, 175, 55, 0.08);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .food-card:hover {
+    border-color: rgba(212, 175, 55, 0.45);
+    transform: translateY(-4px);
+  }
+  .food-card h3 {
+    color: var(--gold);
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .food-card .subtitle {
+    color: rgba(245, 230, 211, 0.55);
+    font-style: italic;
+    margin-bottom: 12px;
+    font-size: .95rem;
+  }
+  .food-card p { color: var(--cream-dim); font-size: 1rem; }
+
+  /* Статистика */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 70px auto 0;
+    padding: 44px 28px;
+    background: linear-gradient(135deg, rgba(107,15,26,0.28), rgba(58,10,16,0.45));
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    border-radius: var(--radius);
+  }
+  .stat { text-align: center; }
+  .stat .number {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--gold);
+    font-weight: 700;
+    display: block;
+    line-height: 1.2;
+  }
+  .stat .suffix {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold-dim);
+  }
+  .stat .label {
+    color: var(--cream);
+    font-size: .88rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-top: 4px;
+    display: block;
+  }
+  .stats-note {
+    text-align: center;
+    margin-top: 16px;
+    font-size: .82rem;
+    color: rgba(245, 230, 211, 0.4);
+    letter-spacing: 1px;
+  }
+
+  /* Современная Япония */
+  #modern { background: linear-gradient(180deg, #0e0608 0%, #160608 100%); }
+  .modern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .modern-card {
+    padding: 30px 26px;
+    background: rgba(245, 230, 211, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: var(--radius);
+    transition: all .35s;
+  }
+  .modern-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(107, 15, 26, 0.18);
+  }
+  .modern-card .num {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2rem;
+    color: rgba(212, 175, 55, 0.35);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .modern-card h3 {
+    color: var(--cream);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+  .modern-card p { color: var(--cream-dim); font-size: .98rem; }
+
+  /* Факты */
+  #facts { background: linear-gradient(180deg, #160608 0%, #0a0406 100%); }
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .fact {
+    padding: 28px 26px;
+    background: rgba(212, 175, 55, 0.035);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    transition: background .3s, transform .3s;
+  }
+  .fact:hover {
+    background: rgba(212, 175, 55, 0.07);
+    transform: translateX(4px);
+  }
+  .fact .num {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--gold);
+    font-size: 2.2rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+    opacity: .7;
+  }
+  .fact h4 {
+    color: var(--cream);
+    font-size: 1.22rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .fact p { color: var(--cream-dim); font-size: .98rem; }
+
+  /* Путешествие */
+  #travel { background: linear-gradient(180deg, #0e0608 0%, #120508 100%); }
+  .travel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .travel-card {
+    background: linear-gradient(145deg, rgba(107,15,26,0.25), rgba(58,10,16,0.4));
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: all .35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .travel-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--bordo), var(--gold), var(--bordo));
+    transform: scaleX(0);
+    transition: transform .4s ease;
+  }
+  .travel-card:hover::before { transform: scaleX(1); }
+  .travel-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.35);
+    box-shadow: 0 20px 40px rgba(0,0,0,.5);
+  }
+  .travel-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .travel-card h3 {
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .travel-sub {
+    color: rgba(212, 175, 55, 0.6);
+    font-size: .85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .travel-card > p {
+    color: var(--cream-dim);
+    font-size: .98rem;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  .travel-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .travel-list li {
+    color: var(--cream);
+    font-size: .92rem;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+  }
+  .travel-list li:last-child { border-bottom: none; }
+  .travel-list strong { color: var(--gold); }
+
+  .travel-tips {
+    max-width: 1100px;
+    margin: 60px auto 0;
+    padding: 36px 32px;
+    background: linear-gradient(135deg, rgba(212,175,55,0.08), rgba(107,15,26,0.2));
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    border-radius: var(--radius);
+  }
+  .travel-tips h3 {
+    color: var(--gold);
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .tip {
+    padding: 20px;
+    background: rgba(14, 6, 8, 0.4);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--gold);
+  }
+  .tip strong {
+    display: block;
+    color: var(--gold);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .tip p {
+    color: var(--cream-dim);
+    font-size: .92rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Язык */
+  #language { background: linear-gradient(180deg, #120508 0%, #0e0608 100%); }
+  .language-intro {
+    max-width: 780px;
+    margin: 0 auto 50px;
+    padding: 28px 32px;
+    background: rgba(212, 175, 55, 0.04);
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    border-radius: var(--radius);
+    text-align: center;
+  }
+  .lang-intro-text {
+    color: var(--cream);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin: 0;
+  }
+  .lang-intro-text strong { color: var(--gold); }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+  }
+  .lang-card {
+    background: rgba(245, 230, 211, 0.02);
+    border: 1px solid rgba(212, 175, 55, 0.14);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    transition: all .35s;
+  }
+  .lang-card:hover {
+    background: rgba(107, 15, 26, 0.18);
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-4px);
+  }
+  .lang-card h3 {
+    color: var(--gold);
+    font-size: 1.25rem;
+    margin-bottom: 18px;
+    letter-spacing: 1.5px;
+    text-align: center;
+  }
+  .phrase {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+  }
+  .phrase:last-child { border-bottom: none; }
+  .jp-phrase {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--cream);
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+  }
+  .romaji {
+    color: rgba(212, 175, 55, 0.7);
+    font-size: .88rem;
+    font-style: italic;
+    letter-spacing: .5px;
+  }
+  .translation {
+    color: var(--cream-dim);
+    font-size: .92rem;
+  }
+
+  .hiragana-chart {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 28px;
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: var(--radius);
+  }
+  .hiragana-chart h3 {
+    color: var(--gold);
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .chart-intro {
+    text-align: center;
+    color: var(--cream-dim);
+    font-size: .95rem;
+    margin-bottom: 24px;
+  }
+  .hiragana-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .h-row {
+    display: contents;
+  }
+  .h-cell {
+    background: rgba(14, 6, 8, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: var(--radius);
+    padding: 12px 8px;
+    text-align: center;
+    color: var(--cream);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.1rem;
+    transition: all .25s;
+    cursor: default;
+  }
+  .h-cell:hover {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: var(--gold);
+    transform: scale(1.05);
+  }
+  .h-cell:nth-child(5n+1) { border-left-color: var(--gold); }
+  .h-cell:nth-child(5n+5) { border-right-color: var(--gold); }
+  .h-cell:first-child { border-top-left-radius: var(--radius); border-top-right-radius: 0; }
+  .h-cell:nth-child(5) { border-top-right-radius: var(--radius); border-top-left-radius: 0; }
+  .h-cell:nth-last-child(5) { border-bottom-left-radius: var(--radius); border-bottom-right-radius: 0; }
+  .h-cell:last-child { border-bottom-right-radius: var(--radius); border-bottom-left-radius: 0; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: linear-gradient(180deg, #0a0406 0%, #000 100%);
+    padding: 65px 7% 28px;
+    border-top: 1px solid rgba(212, 175, 55, 0.15);
+    position: relative;
+  }
+  footer::before {
+    content: '日本';
+    position: absolute;
+    top: 24px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 5rem;
+    color: rgba(212, 175, 55, 0.04);
+    font-weight: 700;
+    letter-spacing: 16px;
+    pointer-events: none;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 36px;
+    max-width: 1200px;
+    margin: 0 auto 44px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-col h4 {
+    color: var(--gold);
+    font-size: 1.05rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .footer-col p, .footer-col a {
+    color: rgba(245, 230, 211, 0.65);
+    font-size: .98rem;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+    transition: color .3s;
+  }
+  .footer-col a:hover, .footer-col a:focus-visible { color: var(--gold); outline: none; }
+  .footer-proverb {
+    font-style: italic;
+    color: rgba(245, 230, 211, 0.55);
+    border-left: 2px solid rgba(212, 175, 55, 0.3);
+    padding-left: 14px;
+  }
+  .footer-proverb .jp {
+    display: block;
+    font-family: 'Noto Serif JP', serif;
+    font-style: normal;
+    color: rgba(212, 175, 55, 0.5);
+    font-size: .85rem;
+    margin-top: 8px;
+    letter-spacing: 2px;
+  }
+  .copyright {
+    text-align: center;
+    padding-top: 26px;
+    border-top: 1px solid rgba(212, 175, 55, 0.12);
+    color: rgba(245, 230, 211, 0.45);
+    font-size: .85rem;
+    letter-spacing: 1.5px;
+  }
+
+  /* ---------- ANIMATIONS ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .scroll-indicator { animation: none; }
+    .samurai-wrap { will-change: auto; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .geo-layout { grid-template-columns: 1fr; }
+    .geo-map { max-height: 320px; aspect-ratio: 16/10; }
+  }
+  @media (max-width: 768px) {
+    nav ul {
+      position: fixed;
+      top: 64px; right: -100%;
+      flex-direction: column;
+      background: rgba(14, 6, 8, 0.97);
+      backdrop-filter: blur(16px);
+      width: min(80%, 300px);
+      height: calc(100vh - 64px);
+      padding: 28px 22px;
+      transition: right .35s ease;
+      border-left: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    nav ul.open { right: 0; }
+    nav a { display: block; width: 100%; text-align: center; padding: 12px; }
+    .burger { display: block; }
+    .samurai-wrap { width: 280px; opacity: .75; }
+    section { padding: 72px 5%; }
+    .hero-content { margin-top: -14vh; }
+    .intro-quote { padding: 50px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header id="header">
+  <a class="logo" href="#hero"><span>日本</span> NIHON</a>
+  <nav aria-label="Основная навигация">
+    <ul id="navList">
+      <li><a href="#history">История</a></li>
+      <li><a href="#culture">Культура</a></li>
+      <li><a href="#geography">География</a></li>
+      <li><a href="#food">Кухня</a></li>
+      <li><a href="#travel">Путешествие</a></li>
+      <li><a href="#language">Язык</a></li>
+      <li><a href="#modern">Современность</a></li>
+      <li><a href="#facts">Факты</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="navList">☰</button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="kanji-bg left" aria-hidden="true">武</div>
+  <div class="kanji-bg right" aria-hidden="true">道</div>
+
+  <div class="samurai-wrap" aria-hidden="true">
+    <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" role="img">
+      <title>Силуэт самурая в доспехах</title>
+      <desc>Декоративная иллюстрация воина с катаной на фоне главной страницы</desc>
+      <defs>
+        <linearGradient id="armor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3a0a10"/>
+          <stop offset="100%" stop-color="#1a0306"/>
+        </linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#d4af37"/>
+          <stop offset="100%" stop-color="#8b6914"/>
+        </linearGradient>
+        <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#f5e6d3"/>
+          <stop offset="50%" stop-color="#c0c0c0"/>
+          <stop offset="100%" stop-color="#6b6b6b"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="200" cy="590" rx="130" ry="8" fill="#000" opacity=".5"/>
+      <path d="M 150 400 L 130 590 L 180 590 L 195 420 Z" fill="url(#armor)"/>
+      <path d="M 250 400 L 270 590 L 220 590 L 205 420 Z" fill="url(#armor)"/>
+      <path d="M 150 400 L 250 400 L 245 430 L 155 430 Z" fill="#2a0608"/>
+      <path d="M 140 250 Q 130 320 145 400 L 255 400 Q 270 320 260 250 Z" fill="url(#armor)"/>
+      <path d="M 145 280 L 255 280" stroke="#d4af37" stroke-width="1.5" opacity=".6"/>
+      <path d="M 145 310 L 255 310" stroke="#d4af37" stroke-width="1.5" opacity=".6"/>
+      <path d="M 145 340 L 255 340" stroke="#d4af37" stroke-width="1.5" opacity=".6"/>
+      <path d="M 145 370 L 255 370" stroke="#d4af37" stroke-width="1.5" opacity=".6"/>
+      <circle cx="200" cy="325" r="18" fill="none" stroke="url(#gold)" stroke-width="2"/>
+      <circle cx="200" cy="325" r="8" fill="url(#gold)"/>
+      <path d="M 120 240 Q 110 260 125 280 L 150 275 Q 145 250 150 235 Z" fill="url(#armor)"/>
+      <path d="M 280 240 Q 290 260 275 280 L 250 275 Q 255 250 250 235 Z" fill="url(#armor)"/>
+      <rect x="185" y="215" width="30" height="30" fill="#2a0608"/>
+      <path d="M 150 170 Q 140 120 200 100 Q 260 120 250 170 L 250 200 Q 250 215 240 220 L 160 220 Q 150 215 150 200 Z" fill="url(#armor)"/>
+      <path d="M 145 175 Q 200 165 255 175 L 255 190 Q 200 180 145 190 Z" fill="#1a0306"/>
+      <path d="M 200 110 L 185 70 L 195 75 L 200 100 Z" fill="url(#gold)"/>
+      <path d="M 200 110 L 215 70 L 205 75 L 200 100 Z" fill="url(#gold)"/>
+      <circle cx="200" cy="145" r="10" fill="url(#gold)"/>
+      <circle cx="200" cy="145" r="5" fill="#6b0f1a"/>
+      <path d="M 165 185 Q 200 210 235 185 L 230 215 Q 200 225 170 215 Z" fill="#1a0306"/>
+      <path d="M 175 195 L 190 193" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 225 195 L 210 193" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 260 260 Q 285 300 295 350 L 280 360 Q 270 315 250 280 Z" fill="url(#armor)"/>
+      <circle cx="290" cy="355" r="10" fill="#2a0608"/>
+      <rect x="283" y="330" width="14" height="60" fill="#1a0306" transform="rotate(-15 290 360)"/>
+      <rect x="278" y="325" width="24" height="6" fill="url(#gold)" transform="rotate(-15 290 360)"/>
+      <path d="M 285 325 L 295 325 L 293 180 Q 290 170 287 180 Z" fill="url(#blade)" transform="rotate(-15 290 360)"/>
+      <path d="M 140 260 Q 120 300 115 350 L 130 355 Q 135 310 150 280 Z" fill="url(#armor)"/>
+      <circle cx="120" cy="355" r="10" fill="#2a0608"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Путеводитель по Японии</div>
+    <h1><span class="jp">日本</span>Страна восходящего солнца</h1>
+    <p class="hero-sub">ニッポン · NIHON · NIPPON</p>
+    <p>От древних храмов Киото до неоновых кварталов Токио — откройте Японию через историю, традиции, природу и кухню, где древность и будущее существуют бок о бок.</p>
+    <div class="hero-actions">
+      <a href="#history" class="hero-btn">Начать путешествие</a>
+      <a href="#facts" class="hero-btn secondary">Удивительные факты</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true">ЛИСТАЙТЕ ↓</div>
+</section>
+
+<!-- QUOTE -->
+<div class="intro-quote reveal">
+  <blockquote>
+    «Семь раз упади — восемь раз поднимись» — японская мудрость о стойкости, которая помогла стране пережить землетрясения, войны и превратиться в одну из ведущих экономик мира.
+  </blockquote>
+  <cite>七転び八起き · Nanakorobi yaoki</cite>
+</div>
+
+<!-- ИСТОРИЯ -->
+<section id="history">
+  <div class="section-title reveal">
+    <div class="jp-title">歴史</div>
+    <h2>История Японии</h2>
+    <p class="desc">Шесть ключевых эпох — от первых поселений до технологической державы XXI века</p>
+    <div class="line"></div>
+  </div>
+  <div class="history-grid">
+    <div class="history-card reveal">
+      <span class="tag">Древность</span>
+      <div class="era">縄文</div>
+      <div class="period">14 000 — 300 до н.э.</div>
+      <h3>Период Дзёмон</h3>
+      <p>Охотники и собиратели создали одну из древнейших керамических культур мира. Уникальные «узловатые» сосуды дзёмон-доки и поселения у рек заложили основы японской идентичности.</p>
+    </div>
+    <div class="history-card reveal reveal-delay-1">
+      <span class="tag">Классика</span>
+      <div class="era">平安</div>
+      <div class="period">794 — 1185</div>
+      <h3>Период Хэйан</h3>
+      <p>Столица перенесена в Киото. Расцвет придворной культуры: «Повесть о Гэндзи» Мurasaki Sikibu — первый роман в мире. Формируется эстетика моно-но аварэ — «печаль о мимолётном».</p>
+    </div>
+    <div class="history-card reveal reveal-delay-2">
+      <span class="tag">Самураи</span>
+      <div class="era">武士</div>
+      <div class="period">1185 — 1603</div>
+      <h3>Эпоха самураев</h3>
+      <p>Военная знать приходит к власти. Кодекс Бусидо — «путь воина» — определяет честь, верность господину и совершенство владения катаной. Строятся замки Химэдзи и замковые города.</p>
+    </div>
+    <div class="history-card reveal">
+      <span class="tag">Изоляция</span>
+      <div class="era">江戸</div>
+      <div class="period">1603 — 1868</div>
+      <h3>Период Эдо</h3>
+      <p>260 лет мира под властью сёгунов Токугава. Расцвет укиё-э, кабуки, чайной церемонии. Эдо (Токио) вырастает в крупнейший город мира — более миллиона жителей к XIX веку.</p>
+    </div>
+    <div class="history-card reveal reveal-delay-1">
+      <span class="tag">Модернизация</span>
+      <div class="era">明治</div>
+      <div class="period">1868 — 1912</div>
+      <h3>Реставрация Мэйдзи</h3>
+      <p>Страна за 50 лет прошла путь от феодализма к индустриальной державе. Железные дороги, конституция, западные технологии — и при этом сохранение духа национальной культуры.</p>
+    </div>
+    <div class="history-card reveal reveal-delay-2">
+      <span class="tag">Наши дни</span>
+      <div class="era">現代</div>
+      <div class="period">1945 — настоящее</div>
+      <h3>Послевоенное чудо</h3>
+      <p>После разрушений Второй мировой Япония восстановилась за два десятилетия. Сегодня — лидер в робототехнике, аниме-индустрии, космических исследованиях и эталоне общественного транспорта.</p>
+    </div>
+  </div>
+</section>
+
+<!-- КУЛЬТУРА -->
+<section id="culture">
+  <div class="section-title reveal">
+    <div class="jp-title">文化</div>
+    <h2>Культура и традиции</h2>
+    <p class="desc">Философия, искусство и обряды, которые формируют японский образ жизни</p>
+    <div class="line"></div>
+  </div>
+  <div class="culture-grid">
+    <div class="culture-item reveal">
+      <span class="icon">🍵</span>
+      <div class="jp-small">茶道</div>
+      <h3>Чайная церемония</h3>
+      <p>Тядо — «путь чая». Каждое движение мастера выражает ваби-саби: гармонию, уважение, чистоту и спокойствие. Чайный домик — пространство равенства, где нет статусов.</p>
+    </div>
+    <div class="culture-item reveal reveal-delay-1">
+      <span class="icon">🌸</span>
+      <div class="jp-small">花見</div>
+      <h3>Ханами</h3>
+      <p>Весенняя традиция любования цветением сакуры. Символ моно-но аварэ — осознания красоты именно потому, что она мимолётна. Пик цветения длится всего 1–2 недели.</p>
+    </div>
+    <div class="culture-item reveal reveal-delay-2">
+      <span class="icon">🎎</span>
+      <div class="jp-small">生け花</div>
+      <h3>Икебана</h3>
+      <p>Искусство живых цветов. Три основные линии — син (небо), соэ (человек), хикагэ (земля) — создают гармонию в асимметрии. Медитация через форму и пустое пространство.</p>
+    </div>
+    <div class="culture-item reveal">
+      <span class="icon">⛩️</span>
+      <div class="jp-small">神道</div>
+      <h3>Синтоизм</h3>
+      <p>Древняя религия Японии. Ками — духи природы — обитают в горах, водопадах и 100-летних деревьях. Тории — ворота между миром людей и священным пространством.</p>
+    </div>
+    <div class="culture-item reveal reveal-delay-1">
+      <span class="icon">🎭</span>
+      <div class="jp-small">歌舞伎 · 能</div>
+      <h3>Кабуки и Но</h3>
+      <p>Театр Но — 600 лет, маски и замедленные движения. Кабуки — яркий театр с 1603 года: грим, костюмы, музыканты на сцене. Оба включены в список немaterialного культурного наследия ЮНЕСКО.</p>
+    </div>
+    <div class="culture-item reveal reveal-delay-2">
+      <span class="icon">🗾</span>
+      <div class="jp-small">侘寂</div>
+      <h3>Ваби-саби</h3>
+      <p>Эстетика несовершенства и времени. Трещина в чаше, мох на камне, потёртый деревянный пол — красота в простоте, асимметрии и следах прожитых лет.</p>
+    </div>
+    <div class="culture-item reveal">
+      <span class="icon">🎋</span>
+      <div class="jp-small">禅</div>
+      <h3>Дзен-буддизм</h3>
+      <p>Медитация дзадзэн, сад камней в Рёан-дзи, каллиграфия одним мазком. Дзен повлиял на чайную церемонию, боевые искусства, архитектуру и японский минимализм.</p>
+    </div>
+    <div class="culture-item reveal reveal-delay-1">
+      <span class="icon">🎌</span>
+      <div class="jp-small">祭り</div>
+      <h3>Мацури</h3>
+      <p>Яркие фестивали на улицах: Гион в Киото, Сэнсō-дзи в Асакусе, танец Bon-Odori летом. Несут mikoshi — переносные святилища — через весь квартал под барабаны и фейерверки.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ГЕОГРАФИЯ -->
+<section id="geography">
+  <div class="section-title reveal">
+    <div class="jp-title">地理</div>
+    <h2>География и природа</h2>
+    <p class="desc">Четыре главных острова — от субтропиков Окинавы до снежного Hokkaido</p>
+    <div class="line"></div>
+  </div>
+  <div class="geo-layout">
+    <div class="geo-map reveal" aria-hidden="true">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 95 20 Q 110 40 105 70 Q 100 90 115 110 Q 130 130 125 160 Q 120 190 110 220 Q 100 240 90 250" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="2"/>
+        <ellipse cx="108" cy="55" rx="18" ry="28" fill="rgba(107,15,26,0.5)" stroke="rgba(212,175,55,0.4)" stroke-width="1.5"/>
+        <text x="108" y="58" text-anchor="middle" fill="rgba(212,175,55,0.7)" font-family="serif" font-size="8">北海道</text>
+        <ellipse cx="102" cy="115" rx="22" ry="35" fill="rgba(107,15,26,0.55)" stroke="rgba(212,175,55,0.4)" stroke-width="1.5"/>
+        <text x="102" y="118" text-anchor="middle" fill="rgba(212,175,55,0.7)" font-family="serif" font-size="8">本州</text>
+        <ellipse cx="88" cy="175" rx="14" ry="22" fill="rgba(107,15,26,0.45)" stroke="rgba(212,175,55,0.35)" stroke-width="1.5"/>
+        <text x="88" y="178" text-anchor="middle" fill="rgba(212,175,55,0.6)" font-family="serif" font-size="7">四国</text>
+        <ellipse cx="118" cy="195" rx="16" ry="28" fill="rgba(107,15,26,0.45)" stroke="rgba(212,175,55,0.35)" stroke-width="1.5"/>
+        <text x="118" y="198" text-anchor="middle" fill="rgba(212,175,55,0.6)" font-family="serif" font-size="7">九州</text>
+        <circle cx="130" cy="240" r="8" fill="rgba(107,15,26,0.35)" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>
+        <text x="130" y="243" text-anchor="middle" fill="rgba(212,175,55,0.5)" font-family="serif" font-size="5">沖縄</text>
+      </svg>
+      <span class="map-label">日本列島</span>
+    </div>
+    <div class="geo-list">
+      <div class="geo-item reveal">
+        <h3>Фудзи — символ нации</h3>
+        <p>Высота 3776 м. Священная гора, объект Всемирного наследия ЮНЕСКО с 2013 года. Сезон восхождения — июль–август. С вершины видно более 100 км в ясную погоду.</p>
+      </div>
+      <div class="geo-item reveal reveal-delay-1">
+        <h3>Кольцо огня Тихого океана</h3>
+        <p>Япония расположена на стыке четырёх тектонических плит. Около 10% всех вулканов мира — на японских островах. Это же делает страну лидером в сейсмологии и архитектуре, устойчивой к землетрясениям.</p>
+      </div>
+      <div class="geo-item reveal reveal-delay-2">
+        <h3>Четыре сезона</h3>
+        <p>Континентальный климат на севере (Hokkaido — снег и лыжи), субтропики на юге (Okinawa — коралловые рифы). Каждый сезон — отдельная культура: сакура, фейерверки, momiji-gari, onsen зимой.</p>
+      </div>
+      <div class="geo-item reveal reveal-delay-3">
+        <h3>Горячие источники (onsen)</h3>
+        <p>Более 27 000 источников — больше, чем в любой другой стране. Купание в onsen — не просто отдых, а ритуал очищения тела и духа, уходящий корнями в синтоистские традиции.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КУХНЯ -->
+<section id="food">
+  <div class="section-title reveal">
+    <div class="jp-title">料理</div>
+    <h2>Японская кухня</h2>
+    <p class="desc">ЮНЕСКО включило васёку в список немaterialного культурного наследия человечества в 2013 году</p>
+    <div class="line"></div>
+  </div>
+  <div class="food-grid">
+    <div class="food-card reveal" data-jp="寿司">
+      <h3>Суши и сашими</h3>
+      <div class="subtitle">искусство свежести</div>
+      <p>Нигiri, maki, temaki — каждая форма имеет правила подачи и сезонности. Ученик-сушиатр традиционно обучается 10 лет, прежде чем получит право работать самостоятельно у стойки.</p>
+    </div>
+    <div class="food-card reveal reveal-delay-1" data-jp="麺">
+      <h3>Рамен</h3>
+      <div class="subtitle">душа в каждой чашке</div>
+      <p>Сёyu, miso, tonkotsu, shio — четыре основных стиля бульона. Саппoro, Hakata, Kitakata — у каждого региона свой рецепт. Бульон варится до 48 часов.</p>
+    </div>
+    <div class="food-card reveal reveal-delay-2" data-jp="肉">
+      <h3>Вагю</h3>
+      <div class="subtitle">мраморное совершенство</div>
+      <p>Говядина Kobe, Matsusaka, Ōmi — с высокой степенью мраморности жира. Строгий контроль происхождения: каждая особь имеет «паспорт» с родословной.</p>
+    </div>
+    <div class="food-card reveal" data-jp="天">
+      <h3>Тэмпура</h3>
+      <div class="subtitle">хрустящая лёгкость</div>
+      <p>Овощи и морепродукты в кляре из холодной воды и муки. Привнесена португальскими миссионерами в XVI веке. Идеальная тэмпура — хрустящая снаружи, нежная внутри.</p>
+    </div>
+    <div class="food-card reveal reveal-delay-1" data-jp="茶">
+      <h3>Маття</h3>
+      <div class="subtitle">зелёный порошок силы</div>
+      <p>Чайные листья выращивают в тени 3–4 недели, затем перемалывают в пудру. Содержит L-теанин и антиоксиданты — используется в церемонии, десертах и latte.</p>
+    </div>
+    <div class="food-card reveal reveal-delay-2" data-jp="菓">
+      <h3>Вагаси</h3>
+      <div class="subtitle">сладости-искусство</div>
+      <p>Mochi, dorayaki, taiyaki — из рисовой муки, бобов анко и агар-агара. Каждое вагаси отражает сезон: sakura-mochi весной, kaki в осенних десертах.</p>
+    </div>
+    <div class="food-card reveal" data-jp="丼">
+      <h3>Донбури</h3>
+      <div class="subtitle">комфорт в миске</div>
+      <p>Рис с начинкой сверху: gyūdon (говядина), katsudon (котлета), oyakodon (курица с яйцом). Популярнейший формат повседневного питания — быстро, сытно, доступно.</p>
+    </div>
+    <div class="food-card reveal reveal-delay-1" data-jp="酒">
+      <h3>Сакэ и сёчу</h3>
+      <div class="subtitle">жидкое искусство</div>
+      <p>Сакэ варят из риса, воды, koji и дрожжей. Существует более 2000 сортов. Сёчу — крепкий дistillат из картофеля, ячmenя или риса, более разнообразный по вкусу.</p>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat">
+      <span class="number" data-target="6852">0</span>
+      <span class="label">островов</span>
+    </div>
+    <div class="stat">
+      <span class="number" data-target="125">0</span><span class="suffix"> млн</span>
+      <span class="label">население</span>
+    </div>
+    <div class="stat">
+      <span class="number" data-target="47">0</span>
+      <span class="label">префектур</span>
+    </div>
+    <div class="stat">
+      <span class="number" data-target="26">0</span>
+      <span class="label">объектов ЮНЕСКО</span>
+    </div>
+  </div>
+  <p class="stats-note">Данные: Geospatial Information Authority of Japan, 2024</p>
+</section>
+
+<!-- СОВРЕМЕННОСТЬ -->
+<section id="modern">
+  <div class="section-title reveal">
+    <div class="jp-title">現代</div>
+    <h2>Современная Япония</h2>
+    <p class="desc">Технологии, поп-культура и инновации, которые покорили мир</p>
+    <div class="line"></div>
+  </div>
+  <div class="modern-grid">
+    <div class="modern-card reveal">
+      <div class="num">01</div>
+      <h3>Синкансэн — пуля-экспресс</h3>
+      <p>С 1964 года — без единой смертельной аварии от столкновений. Среднее опоздание — 36 секунд в год. Скорость до 320 км/ч, линии соединяют все крупные города.</p>
+    </div>
+    <div class="modern-card reveal reveal-delay-1">
+      <div class="num">02</div>
+      <h3>Аниме и manga</h3>
+      <p>Индустрия оценивается в $25 млрд. Studio Ghibli, Shonen Jump, Akira, Evangelion — японская анимация стала глобальным языком визуального повествования.</p>
+    </div>
+    <div class="modern-card reveal reveal-delay-2">
+      <div class="num">03</div>
+      <h3>Робототехника</h3>
+      <p>ASIMO, Pepper, гumanoid-роботы на завodах — Япония лидирует в сервисных и промышленных роботах. На Олимпиаде-2020 роботы встречали гостей.</p>
+    </div>
+    <div class="modern-card reveal">
+      <div class="num">04</div>
+      <h3>Konbini — культура удобства</h3>
+      <p>55 000+ магазинов 7-Eleven, Lawson, FamilyMart. Оплата счетов, доставка посылok, горячая еда 24/7 — konbini стали социальной инфраструктурой.</p>
+    </div>
+    <div class="modern-card reveal reveal-delay-1">
+      <div class="num">05</div>
+      <h3>Игровая индустрия</h3>
+      <p>Nintendo, Sony PlayStation, Sega, Capcom, FromSoftware — японские компании определили эволюцию видеоигр от Mario до Elden Ring.</p>
+    </div>
+    <div class="modern-card reveal reveal-delay-2">
+      <div class="num">06</div>
+      <h3>Эко-технологии</h3>
+      <p>Гибридный Toyota Prius изменил автопром. Переработка отходов — 84%. Страна инвестирует в водородную энергетику и солнечные панели на каждом здании.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ФАКТЫ -->
+<section id="facts">
+  <div class="section-title reveal">
+    <div class="jp-title">事実</div>
+    <h2>Удивительные факты</h2>
+    <p class="desc">Малоизвестные стороны жизни на японских островах</p>
+    <div class="line"></div>
+  </div>
+  <div class="facts-grid">
+    <div class="fact reveal">
+      <span class="num">01</span>
+      <h4>Старейшая компания мира</h4>
+      <p>Kongō Gumi строила храмы с 578 года — более 1400 лет непрерывной работы. Последний проект — реставрация храма Сёitenнō-дzi в 2005 году, после чего компания вошла в состав Takamatsu.</p>
+    </div>
+    <div class="fact reveal reveal-delay-1">
+      <span class="num">02</span>
+      <h4>Пунктуальность поездов</h4>
+      <p>Среднее опоздание синкансэна — менее минуты в год. При опоздании более 5 минут пассажирам выдают официальный сертификат для работодателя.</p>
+    </div>
+    <div class="fact reveal reveal-delay-2">
+      <span class="num">03</span>
+      <h4>Остров кроликов и кошек</h4>
+      <p>На Okunoshima — более 1000 диких кроликов. На Tashirojima кошек больше, чем жителей: местные верят, что они приносят удачу рыбакам.</p>
+    </div>
+    <div class="fact reveal">
+      <span class="num">04</span>
+      <h4>Квадратные арбузы</h4>
+      <p>Выращивают в стеклянных формах на острове Shikoku для удобства хранения. Стоят до $100 и чаще используются как декор, а не еда.</p>
+    </div>
+    <div class="fact reveal reveal-delay-1">
+      <span class="num">05</span>
+      <h4>Momiji-gari — охота за листьями</h4>
+      <p>Осенний аналог hanami: японцы следуют за «волной» красных клёнов с севера на юг. Киoto, Nikko и Arashiyama — главные направления.</p>
+    </div>
+    <div class="fact reveal reveal-delay-2">
+      <span class="num">06</span>
+      <h4>О-сoji — уборка как воспитание</h4>
+      <p>Ученики сами моют классы и коридоры — это называется o-sōji. Учит ценить труд и уважать общее пространство с детского сада.</p>
+    </div>
+    <div class="fact reveal">
+      <span class="num">07</span>
+      <h4>Ночлег в кapsule-отеле</h4>
+      <p>Изобретено в Osaka в 1979 году. Капсула 2×1×1 м — минимализм в чистом виде. Сегодня — туристический опыт и решение для переработанных salarymen.</p>
+    </div>
+    <div class="fact reveal reveal-delay-1">
+      <span class="num">08</span>
+      <h4>Три системы письма</h4>
+      <p>Хiragana (46 слогов), katakana (заимствования) и kanji (иероглифы). Для газеты достаточно ~2136 dzō kanji, но в словарях — более 50 000.</p>
+    </div>
+    <div class="fact reveal reveal-delay-2">
+      <span class="num">09</span>
+      <h4>100-yen магазины</h4>
+      <p>Daiso, Seria, Can Do — сети, где всё стоит ¥100 (~$0.65). Ассортимент от канцелярии до кухонной утвари. Годовой оборот Daiso — более $4 млрд.</p>
+    </div>
+    <div class="fact reveal">
+      <span class="num">10</span>
+      <h4>Без мусорных корзин на улицах</h4>
+      <p>На улицах Токio почти нет урн — японцы носят мусор с собой. При этом уровень захламления один из самых низких в мире.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ПУТЕШЕСТВИЕ -->
+<section id="travel">
+  <div class="section-title reveal">
+    <div class="jp-title">旅行</div>
+    <h2>Путешествие по Японии</h2>
+    <p class="desc">Главные города и направления для первого и повторного визита</p>
+    <div class="line"></div>
+  </div>
+  <div class="travel-grid">
+    <div class="travel-card reveal">
+      <div class="travel-icon">🗼</div>
+      <h3>Токио</h3>
+      <p class="travel-sub">Столица и мегаполис</p>
+      <p>Неоновые улицы Сибуя и Синдзюку, древний храм Сэнсо-дзи в Асакусе, электронные кварталы Акихабары. Императорский дворец с садами, рынок Тоёсу (бывший Цукидзи), телебашня Tokyo Skytree — 634 м.</p>
+      <ul class="travel-list">
+        <li><strong>Районы:</strong> Сибуя, Синдзюку, Гиндза, Асакуса, Акихабара</li>
+        <li><strong>Музеи:</strong> Национальный музей Токио, Miraikan (наука будущего)</li>
+        <li><strong>Еда:</strong> суши в Tsukiji, рамен в Ichiran, тэмпура в Tempura Tsunahachi</li>
+      </ul>
+    </div>
+    <div class="travel-card reveal reveal-delay-1">
+      <div class="travel-icon">⛩️</div>
+      <h3>Киото</h3>
+      <p class="travel-sub">Древняя столица</p>
+      <p>Более 1600 буддийских храмов и 400 синтоистских святилищ. Золотой павильон Кинкаку-дзи, серебряный Гинкаку-дзи, красные ворота Фусими Инари (10 000 торий), бамбуковая роща Арасияма.</p>
+      <ul class="travel-list">
+        <li><strong>Храмы:</strong> Кинкаку-дзи, Гинкаку-дзи, Киёмидзу-дэра, Рёан-дзи</li>
+        <li><strong>Районы:</strong> Гион (гейши), Арасияма (бамбук), Фусими (сакэ)</li>
+        <li><strong>События:</strong> цветение сакуры (март–апрель), Гион Мацури (июль)</li>
+      </ul>
+    </div>
+    <div class="travel-card reveal reveal-delay-2">
+      <div class="travel-icon">🏯</div>
+      <h3>Осака</h3>
+      <p class="travel-sub">Кухня нации</p>
+      <p>Замок Осака, район Дотонбори с неоновыми вывесками, Universal Studios Japan. Осака — город торговцев, где еда уличная считается искусством: такояки, окономияки, кушикацу.</p>
+      <ul class="travel-list">
+        <li><strong>Еда:</strong> такояки (шарики с осьминогом), окономияки (японская пицца)</li>
+        <li><strong>Места:</strong> замок Осака, Дотонбори, Синсайбаси, Universal Studios</li>
+        <li><strong>Транспорт:</strong> 30 мин на синкансэне от Токио, 15 мин от Киото</li>
+      </ul>
+    </div>
+    <div class="travel-card reveal">
+      <div class="travel-icon">🗻</div>
+      <h3>Хоккайдо</h3>
+      <p class="travel-sub">Северный остров</p>
+      <p>Снежные зимы, лавандовые поля Фурано летом, горячие источники Ноборибецу. Саппоро — столица острова с пивным музеем, снежным фестивалем (февраль) и свежими морепродуктами.</p>
+      <ul class="travel-list">
+        <li><strong>Зима:</strong> лыжи Нисеко, снежный фестиваль Саппоро</li>
+        <li><strong>Лето:</strong> лаванда Фурано, национальный парк Дайсецудзан</li>
+        <li><strong>Еда:</strong> мисо-рамен Саппоро, свежие крабы, молочные продукты</li>
+      </ul>
+    </div>
+    <div class="travel-card reveal reveal-delay-1">
+      <div class="travel-icon">🦌</div>
+      <h3>Нара</h3>
+      <p class="travel-sub">Первая столица</p>
+      <p>Парк Нара с 1200 ручными оленями (поклон священному оленю = удача), Великий Будда в Тодай-дзи (самое большое деревянное здание мира), синтоистское святилище Касуга Тайся.</p>
+      <ul class="travel-list">
+        <li><strong>Храмы:</strong> Тодай-дзи (Будда 15 м), Касуга Тайся, Кофуку-дзи</li>
+        <li><strong>Олени:</strong> 1200+ особей в парке, кланяются за печенье сика-сэмбэй</li>
+        <li><strong>Транспорт:</strong> 45 мин от Киото, 30 мин от Осаки</li>
+      </ul>
+    </div>
+    <div class="travel-card reveal reveal-delay-2">
+      <div class="travel-icon">🌊</div>
+      <h3>Окинава</h3>
+      <p class="travel-sub">Японские тропики</p>
+      <p>Коралловые рифы, бирюзовая вода, уникальная культура Рюкю. Остров Мияко — лучшие пляжи Азии, остров Ириомотэ — джунгли и мангры, Наха — столица с замком Сюри.</p>
+      <ul class="travel-list">
+        <li><strong>Пляжи:</strong> Мияко, Ишигаки, Керاما — прозрачность воды 50+ м</li>
+        <li><strong>Культура:</strong> замок Сюри, традиционные танцы, бингата (текстиль)</li>
+        <li><strong>Еда:</strong> го-я чамплу (горькая дыня), тонкоцу (свинина), авамори (сакэ)</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="travel-tips reveal">
+    <h3>💡 Советы путешественнику</h3>
+    <div class="tips-grid">
+      <div class="tip">
+        <strong>JR Pass</strong>
+        <p>Проездной на синкансэны и JR-поезда. Выгодно для маршрута Токио–Киото–Осака–Токио. Цена от ¥29 650 (~$200) на 7 дней.</p>
+      </div>
+      <div class="tip">
+        <strong>IC-карты</strong>
+        <p>Suica, Pasmo, Icoca — пополняемые карты для метро, автобусов, магазинов. Работают во всех крупных городах.</p>
+      </div>
+      <div class="tip">
+        <strong>Wi-Fi</strong>
+        <p>Арендуйте pocket Wi-Fi в аэропорту (~$5/день) или купите SIM-карту. Бесплатный Wi-Fi есть в konbini и на станциях.</p>
+      </div>
+      <div class="tip">
+        <strong>Наличные</strong>
+        <p>Многие места принимают только наличные. Снимайте йены в 7-Eleven (банкоматы Seven Bank работают с иностранными картами).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЯЗЫК -->
+<section id="language">
+  <div class="section-title reveal">
+    <div class="jp-title">言語</div>
+    <h2>Японский язык</h2>
+    <p class="desc">Основные фразы и система письма для начинающих</p>
+    <div class="line"></div>
+  </div>
+  
+  <div class="language-intro reveal">
+    <p class="lang-intro-text">Японский использует три системы письма: <strong>хирагану</strong> (основная азбука), <strong>катакану</strong> (заимствования) и <strong>кандзи</strong> (иероглифы). Ниже — полезные фразы для путешествия с транскрипцией.</p>
+  </div>
+  
+  <div class="lang-grid">
+    <div class="lang-card reveal">
+      <h3>Приветствия</h3>
+      <div class="phrase">
+        <span class="jp-phrase">こんにちは</span>
+        <span class="romaji">Konnichiwa</span>
+        <span class="translation">Здравствуйте / Добрый день</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">おはようございます</span>
+        <span class="romaji">Ohayō gozaimasu</span>
+        <span class="translation">Доброе утро</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">こんばんは</span>
+        <span class="romaji">Konbanwa</span>
+        <span class="translation">Добрый вечер</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">さようなら</span>
+        <span class="romaji">Sayōnara</span>
+        <span class="translation">До свидания</span>
+      </div>
+    </div>
+    
+    <div class="lang-card reveal reveal-delay-1">
+      <h3>Благодарность и извинения</h3>
+      <div class="phrase">
+        <span class="jp-phrase">ありがとう ございます</span>
+        <span class="romaji">Arigatō gozaimasu</span>
+        <span class="translation">Спасибо (вежливо)</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">すみません</span>
+        <span class="romaji">Sumimasen</span>
+        <span class="translation">Извините / Прошу прощения</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">ごめんなさい</span>
+        <span class="romaji">Gomennasai</span>
+        <span class="translation">Простите (извинение)</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">どういたしまして</span>
+        <span class="romaji">Dō itashimashite</span>
+        <span class="translation">Не за что / Пожалуйста</span>
+      </div>
+    </div>
+    
+    <div class="lang-card reveal reveal-delay-2">
+      <h3>В ресторане и магазине</h3>
+      <div class="phrase">
+        <span class="jp-phrase">メニュー おねがいします</span>
+        <span class="romaji">Menī onegaishimasu</span>
+        <span class="translation">Меню, пожалуйста</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">おいし い</span>
+        <span class="romaji">Oishī</span>
+        <span class="translation">Вкусно!</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">いくら です か</span>
+        <span class="romaji">Ikura desu ka</span>
+        <span class="translation">Сколько это стоит?</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">クレジットカード は つかえます か</span>
+        <span class="romaji">Kurejitto kādo wa tsukaemasu ka</span>
+        <span class="translation">Можно оплатить картой?</span>
+      </div>
+    </div>
+    
+    <div class="lang-card reveal">
+      <h3>Вопросы и направления</h3>
+      <div class="phrase">
+        <span class="jp-phrase">〜 は どこ です か</span>
+        <span class="romaji">~ wa doko desu ka</span>
+        <span class="translation">Где находится ~?</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">えき</span>
+        <span class="romaji">Eki</span>
+        <span class="translation">Станция</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">トイレ</span>
+        <span class="romaji">Toire</span>
+        <span class="translation">Туалет</span>
+      </div>
+      <div class="phrase">
+        <span class="jp-phrase">みぎ / ひだり</span>
+        <span class="romaji">Migi / Hidari</span>
+        <span class="translation">Направо / Налево</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="hiragana-chart reveal">
+    <h3>Хирагана — основная азбука</h3>
+    <p class="chart-intro">46 базовых слогов. Каждая «строка» — согласный + гласный (а, и, у, э, о).</p>
+    <div class="hiragana-grid">
+      <div class="h-row"><span class="h-cell">あ a</span><span class="h-cell">い i</span><span class="h-cell">う u</span><span class="h-cell">え e</span><span class="h-cell">お o</span></div>
+      <div class="h-row"><span class="h-cell">か ka</span><span class="h-cell">き ki</span><span class="h-cell">く ku</span><span class="h-cell">け ke</span><span class="h-cell">こ ko</span></div>
+      <div class="h-row"><span class="h-cell">さ sa</span><span class="h-cell">し shi</span><span class="h-cell">す su</span><span class="h-cell">せ se</span><span class="h-cell">そ so</span></div>
+      <div class="h-row"><span class="h-cell">た ta</span><span class="h-cell">ち chi</span><span class="h-cell">つ tsu</span><span class="h-cell">て te</span><span class="h-cell">と to</span></div>
+      <div class="h-row"><span class="h-cell">な na</span><span class="h-cell">に ni</span><span class="h-cell">ぬ nu</span><span class="h-cell">ね ne</span><span class="h-cell">の no</span></div>
+      <div class="h-row"><span class="h-cell">は ha</span><span class="h-cell">ひ hi</span><span class="h-cell">ふ fu</span><span class="h-cell">へ he</span><span class="h-cell">ほ ho</span></div>
+      <div class="h-row"><span class="h-cell">ま ma</span><span class="h-cell">み mi</span><span class="h-cell">む mu</span><span class="h-cell">め me</span><span class="h-cell">も mo</span></div>
+      <div class="h-row"><span class="h-cell">や ya</span><span class="h-cell">—</span><span class="h-cell">ゆ yu</span><span class="h-cell">—</span><span class="h-cell">よ yo</span></div>
+      <div class="h-row"><span class="h-cell">ら ra</span><span class="h-cell">り ri</span><span class="h-cell">る ru</span><span class="h-cell">れ re</span><span class="h-cell">ろ ro</span></div>
+      <div class="h-row"><span class="h-cell">わ wa</span><span class="h-cell">—</span><span class="h-cell">を o/wo</span><span class="h-cell">—</span><span class="h-cell">ん n</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>О проекте</h4>
+      <p>NIHON — образовательный путеводитель по Японии. История, культура, география, кухня и современная жизнь — всё в одном месте.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Разделы</h4>
+      <a href="#history">История</a>
+      <a href="#culture">Культура</a>
+      <a href="#geography">География</a>
+      <a href="#food">Кухня</a>
+      <a href="#travel">Путешествие</a>
+      <a href="#language">Язык</a>
+      <a href="#modern">Современность</a>
+      <a href="#facts">Факты</a>
+    </div>
+    <div class="footer-col">
+      <h4>Философия</h4>
+      <p class="footer-proverb">
+        «Даже обезьяна падает с дерева» — напоминание, что ошибки неизбежны и из них можно учиться.
+        <span class="jp">猿も木から落ちる · Saru mo ki kara ochiru</span>
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Источники</h4>
+      <p>Министерство иностранных дел Японии</p>
+      <p>ЮНЕСКО World Heritage List</p>
+      <p>Japan National Tourism Organization</p>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2024–2026 NIHON — Всё о Японии · 日本万歳
+  </div>
+</footer>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Header scroll
+  const header = document.getElementById('header');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // Burger menu
+  const burger = document.getElementById('burger');
+  const navList = document.getElementById('navList');
+  burger.addEventListener('click', () => {
+    const open = navList.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  });
+  navList.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      navList.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Открыть меню');
+    })
+  );
+
+  // Reveal animations
+  if (!prefersReducedMotion) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
+
+  // Stat counters
+  const counters = document.querySelectorAll('.number[data-target]');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.dataset.target;
+        if (prefersReducedMotion) {
+          el.textContent = target.toLocaleString('ru-RU');
+          counterObs.unobserve(el);
+          return;
+        }
+        const duration = 1600;
+        const start = performance.now();
+        const animate = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString('ru-RU');
+          if (p < 1) requestAnimationFrame(animate);
+          else el.textContent = target.toLocaleString('ru-RU');
+        };
+        requestAnimationFrame(animate);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObs.observe(c));
+
+  // Hiragana click pronunciation
+  document.querySelectorAll('.h-cell').forEach(cell => {
+    cell.addEventListener('click', () => {
+      const text = cell.textContent.trim().split(' ')[0];
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ja-JP';
+        utterance.rate = 0.8;
+        speechSynthesis.speak(utterance);
+      }
+      cell.style.background = 'rgba(212, 175, 55, 0.25)';
+      setTimeout(() => {
+        cell.style.background = '';
+      }, 300);
+    });
+  });
+
+  // Samurai parallax
+  const samurai = document.querySelector('.samurai-wrap');
+  if (samurai && !prefersReducedMotion) {
+    let parallaxTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!parallaxTicking) {
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          const vh = window.innerHeight;
+          if (y < vh) {
+            samurai.style.transform = `translateX(-50%) translateY(${y * 0.22}px) scale(${1 - y * 0.00025})`;
+            samurai.style.opacity = Math.max(0.25, 1 - y / vh);
+          }
+          parallaxTicking = false;
+        });
+        parallaxTicking = true;
+      }
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
